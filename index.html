@@ -1,639 +1,135 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>repertorio  Alabanza |</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <link rel="manifest" href="manifest.json">
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js')
-                .then(() => console.log("Servicio activo (Offline listo)"))
-                .catch(err => console.log("Error de registro", err));
-        }
-    </script>
-    <style>
-        :root {
-            --bg-dark: #020817;
-            --accent-cyan: #22d3ee;
-            --accent-purple: #a855f7;
-        }
-        body { 
-            background-color: var(--bg-dark); 
-            color: #f8fafc; 
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-image: radial-gradient(circle at top right, rgba(34, 211, 238, 0.05), transparent),
-                              radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.05), transparent);
-            background-attachment: fixed;
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glass-card:hover {
-            border-color: rgba(34, 211, 238, 0.3);
-            transform: translateY(-2px);
-            background: rgba(30, 41, 59, 0.7);
-        }
-        .btn-major {
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-            box-shadow: 0 4px 15px rgba(8, 145, 178, 0.3);
-        }
-        .btn-minor {
-            background: linear-gradient(135deg, #7e22ce 0%, #9333ea 100%);
-            box-shadow: 0 4px 15px rgba(126, 34, 206, 0.3);
-        }
-        .highlight-song {
-            border: 2px solid var(--accent-cyan) !important;
-            background: rgba(34, 211, 238, 0.15) !important;
-            box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
-            animation: pulseCustom 2s infinite;
-        }
-        @keyframes pulseCustom {
-            0% { opacity: 1; }
-            50% { opacity: 0.8; }
-            100% { opacity: 1; }
-        }
-        .search-glow:focus {
-            box-shadow: 0 0 0 2px var(--bg-dark), 0 0 0 4px rgba(34, 211, 238, 0.4);
-        }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #334155; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>en espiritu y verdad | Tonos Musicales</title>
+  <link rel="stylesheet" href="exaltamos.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c9a24d">
+
 </head>
-<body class="pb-20">
 
-    <div class="max-w-4xl mx-auto p-6">
-        <header class="flex justify-between items-center py-10">
-            <div class="animate__animated animate__fadeInLeft">
-                <h1 class="text-3xl font-black tracking-tighter uppercase italic">
-                    <span class="text-cyan-400">repertorio</span> <span class="text-white">alabanza ipuc el triunfo</span>
-                </h1>
-                <div class="h-1 w-12 bg-cyan-500 rounded-full mt-1"></div>
-            </div>
-            <button onclick="document.getElementById('modal').classList.remove('hidden')" 
-                class="bg-white text-black px-6 py-2.5 rounded-full text-xs font-black tracking-widest hover:bg-cyan-400 hover:text-black transition-all transform active:scale-95 shadow-xl shadow-white/5 animate__animated animate__fadeInRight uppercase">
-                +agregar Nueva Canción
-            </button>
-        </header>
+<body class="attention-grabber">
 
-        <div class="mb-12 animate__animated animate__fadeInUp">
-            <div class="relative group">
-                <input type="text" id="searchInput" onkeyup="smartSearch()" 
-                    placeholder="Busca por nombre ..." 
-                    class="w-full bg-slate-900/50 border border-slate-800 p-6 rounded-3xl outline-none text-xl shadow-2xl transition-all search-glow group-hover:border-slate-700 text-white placeholder-slate-600">
-                <div class="absolute right-6 top-6 text-slate-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </div>
-            </div>
-        </div>
+<main class="main-container">
+  <div class="purchase-panel">
 
-        <div class="space-y-8 animate__animated animate__fadeInUp animate__delay-1s">
-            <section>
-                <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em] mb-4 flex items-center">
-                    <span class="w-8 h-[1px] bg-slate-800 mr-2"></span> tonos Mayores
-                </h3>
-                <div id="navMayores" class="flex flex-wrap gap-3"></div>
-            </section>
+    <header class="header">
+      <h2>repertorio en espiritu y verdad </h2>
+      <h3>Listado de canciones por tonos</h3>
+    </header>
 
-            <section>
-                <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em] mb-4 flex items-center">
-                    <span class="w-8 h-[1px] bg-slate-800 mr-2"></span> tonos Menores
-                </h3>
-                <div id="navMenores" class="flex flex-wrap gap-3"></div>
-            </section>
-        </div>
-
-        <div id="songDisplay" class="mt-16 space-y-4">
-            <div class="text-center py-20 opacity-30">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                </svg>
-                <p class="text-xl font-light italic">Selecciona un tono para ver el listado...</p>
-            </div>
-        </div>
+    <div class="search-container">
+      <input type="text" id="perfume-search" placeholder="Escribe el nombre de una canción...">
+      <div id="search-results" class="hidden"></div>
+      <h5 class="panel-title">Selecciona un tono mayor o menor</h5>
     </div>
 
-    <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-xl hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-slate-900 border border-white/10 p-10 rounded-[2.5rem] w-full max-w-md shadow-2xl animate__animated animate__zoomIn animate__faster">
-            <h2 class="text-2xl font-black mb-8 text-white uppercase tracking-tighter">Nueva Adición</h2>
-            
-            <div class="space-y-6">
-                <div>
-                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 block">Título de la canción</label>
-                    <input type="text" id="newTitle" placeholder="Ej: Cuan Grande es Él" class="w-full bg-slate-800/50 p-4 rounded-2xl outline-none border border-slate-700 text-white focus:border-cyan-500">
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 block">Tono</label>
-                        <select id="newKey" class="w-full bg-slate-800/50 p-4 rounded-2xl border border-slate-700 text-white outline-none focus:border-cyan-500 appearance-none">
-                            <option>Do</option><option>Re</option><option>Mi</option><option>Fa</option><option>Sol</option><option>La</option><option>Si</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 block">Modo</label>
-                        <select id="newMode" class="w-full bg-slate-800/50 p-4 rounded-2xl border border-slate-700 text-white outline-none focus:border-cyan-500 appearance-none">
-                            <option>Mayor</option><option>Menor</option>
-                        </select>
-                    </div>
-                </div>
+    <!-- ===================== -->
+    <!-- STEP 1 -->
+    <!-- ===================== -->
+    <div id="step-1" class="step">
 
-                <div class="flex gap-4 pt-6">
-                    <button onclick="document.getElementById('modal').classList.add('hidden')" class="flex-1 p-4 text-slate-400 font-bold hover:text-white transition-colors">Cancelar</button>
-                    <button onclick="saveSong()" class="flex-1 btn-major p-4 rounded-2xl font-black text-black uppercase tracking-widest text-xs">Guardar Himno</button>
-                </div>
-            </div>
-        </div>
+      <h3 class="step-subtitle">Tonos Mayores</h3>
+
+      <div class="brand-item" data-brand="do mayor">
+        <span class="music-note">𝄞</span>
+        <h3>Do Mayor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="re mayor">
+        <span class="music-note">𝄞</span>
+        <h3>Re Mayor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="mi mayor">
+        <span class="music-note">𝄞</span>
+        <h3>Mi Mayor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="fa mayor">
+        <span class="music-note">𝄞</span>
+        <h3>Fa Mayor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="sol mayor">
+        <span class="music-note">𝄞</span>
+        <h3>Sol Mayor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="la mayor">
+        <span class="music-note">𝄞</span>
+        <h3>La Mayor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="si mayor">
+        <span class="music-note">𝄞</span>
+        <h3>Si Mayor</h3>
+      </div>
+
+      <h3 class="step-subtitle">Tonos Menores</h3>
+
+      <div class="brand-item" data-brand="do menor">
+        <span class="music-note">♫</span>
+        <h3>Do menor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="re menor">
+        <span class="music-note">♫</span>
+        <h3>Re menor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="mi menor">
+        <span class="music-note">♫</span>
+        <h3>Mi menor</h3>
+      </div> 
+
+      <div class="brand-item" data-brand="fa menor">
+        <span class="music-note">♫</span>
+        <h3>Fa menor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="sol menor">
+        <span class="music-note">♫</span>
+        <h3>Sol menor</h3>
+      </div>
+
+       <div class="brand-item" data-brand="la menor">
+        <span class="music-note">♫</span>
+        <h3>La menor</h3>
+      </div>
+
+      <div class="brand-item" data-brand="si menor">
+        <span class="music-note">♫</span>
+        <h3>Si menor</h3>
+      </div>
     </div>
-</div> <footer class="mt-20 pb-10 border-t border-white/5 pt-8 animate__animated animate__fadeIn">
-        <div class="text-center">
-            <p class="text-[10px] font-black tracking-[0.5em] text-slate-600 uppercase mb-2">
-                Desarrollado por
-            </p>
-            <h5 class="text-sm font-bold text-slate-400 tracking-tight">
-                <span class="text-cyan-500/50">jhon dainer aias </span> software 2026
-            </h5>
-            <div class="flex justify-center gap-2 mt-4">
-                <div class="w-1 h-1 rounded-full bg-slate-800"></div>
-                <div class="w-1 h-1 rounded-full bg-slate-800"></div>
-                <div class="w-1 h-1 rounded-full bg-slate-800"></div>
-            </div>
-        </div>
-    </footer>
 
-    <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-xl hidden flex items-center justify-center p-4 z-50">
-        </div>
+    <button class="back-btn">INICIO</button>
 
-</body>
-</html>
-    <script>
-        // ... (Aquí va exactamente la misma base de datos de 364 canciones que tienes arriba) ...
-        const baseRepertoire = [
-            // [CANCIONES 1-364 AQUÍ - Mantener igual que la versión anterior]
-            {id:1, title:"Amo a mi Dios porque él me ama", key:"Si", mode:"Mayor"},
-            {id:2, title:"Si salvo soy", key:"Si", mode:"Mayor"},
-            {id:3, title:"Solamente en Cristo", key:"Si", mode:"Mayor"},
-            {id:4, title:"Ya viene Cristo señales hay", key:"Si", mode:"Mayor"},
-            {id:5, title:"Las aguas del río del jordán", key:"Si", mode:"Mayor"},
-            {id:6, title:"Que bueno es Jesucristo él me salvó a mí", key:"Do", mode:"Mayor"},
-            {id:7, title:"Se mueve la mano de Dios y su palabra es vida", key:"Do", mode:"Mayor"},
-            {id:8, title:"Aquí en esta Iglesia de fe y de poder", key:"Do", mode:"Mayor"},
-            {id:9, title:"Si salvo soy", key:"Do", mode:"Mayor"},
-            {id:10, title:"Cuando Cristo vino a mi corazón", key:"Do", mode:"Mayor"},
-            {id:11, title:"Esta fiesta, fiesta pentecostal", key:"Do", mode:"Mayor"},
-            {id:12, title:"Estamos de fiesta con Jesús", key:"Do", mode:"Mayor"},
-            {id:13, title:"Quien dijo que no, que no había victoria", key:"Do", mode:"Mayor"},
-            {id:14, title:"Se mueve la mano de Dios", key:"Do", mode:"Mayor"},
-            {id:15, title:"Si has conocido al Señor alábale", key:"Do", mode:"Mayor"},
-            {id:16, title:"Siento que me lleno de poder", key:"Do", mode:"Mayor"},
-            {id:17, title:"Somos el pueblo de Dios", key:"Do", mode:"Mayor"},
-            {id:18, title:"Abre mis ojos oh Cristo", key:"Do", mode:"Mayor"},
-            {id:19, title:"Tu misericordia es más grande que los cielos", key:"Do", mode:"Mayor"},
-            {id:20, title:"Una mirada de fe", key:"Do", mode:"Mayor"},
-            {id:21, title:"Vamos a alabar con panderos y danzas", key:"Do", mode:"Mayor"},
-            {id:22, title:"Ama si quieres ser feliz", key:"Do", mode:"Mayor"},
-            {id:23, title:"Bueno es alabarte Jehová y cantar salmos", key:"Do", mode:"Mayor"},
-            {id:24, title:"Te alabarán oh Jehová todos los reyes de la tierra", key:"Do", mode:"Mayor"},
-            {id:25, title:"Estamos de fiesta con Jesús.", key:"Do", mode:"Mayor"},
-            {id:26, title:"Hay una fiesta, fiesta fiesta", key:"Do", mode:"Mayor"},
-            {id:27, title:"Esta es la Iglesia del Señor.", key:"Do", mode:"Mayor"},
-            {id:28, title:"Que bueno es Jesucristo Él me salvó", key:"Do", mode:"Mayor"},
-            {id:29, title:"Espíritu de Dios desciende sobre mí", key:"Do", mode:"Mayor"},
-            {id:30, title:"Somos el pueblo de Dios", key:"Do", mode:"Mayor"},
-            {id:31, title:"Abre mis ojos oh Cristo", key:"Do", mode:"Mayor"},
-            {id:32, title:"Eres tú la única razón", key:"Do", mode:"Mayor"},
-            {id:33, title:"Aquí está el santo espíritu con fuego celestial", key:"Re", mode:"Mayor"},
-            {id:34, title:"Nos vamos a gozar, nos vamos a gozar", key:"Re", mode:"Mayor"},
-            {id:35, title:"Siento que me lleno de poder", key:"Re", mode:"Mayor"},
-            {id:36, title:"En está reunión Cristo está", key:"Re", mode:"Mayor"},
-            {id:37, title:"Este culto va a estar maravilloso", key:"Re", mode:"Mayor"},
-            {id:38, title:"Gozo, gozo yo quería", key:"Re", mode:"Mayor"},
-            {id:39, title:"Soy libertado Gloria a Dios", key:"Re", mode:"Mayor"},
-            {id:40, title:"Te vengo a decir", key:"Re", mode:"Mayor"},
-            {id:41, title:"No hay Dios tan grande", key:"Re", mode:"Mayor"},
-            {id:42, title:"Un fuego aquí, un fuego aquí", key:"Re", mode:"Mayor"},
-            {id:43, title:"Yo le alabo de corazón, yo le alabo con mi voz", key:"Re", mode:"Mayor"},
-            {id:44, title:"Ahora mismo Señor", key:"Re", mode:"Mayor"},
-            {id:45, title:"Aquí en esta iglesia conocí a Jesús", key:"Re", mode:"Mayor"},
-            {id:46, title:"Cristo no está muerto, la tumba está vacía", key:"Re", mode:"Mayor"},
-            {id:47, title:"Haz de tu casa sobre la roca", key:"Re", mode:"Mayor"},
-            {id:48, title:"Hay un motivo que es de grande gozo", key:"Re", mode:"Mayor"},
-            {id:49, title:"Honra y Gloria te damos Señor", key:"Re", mode:"Mayor"},
-            {id:50, title:"Jacob luchó con el angel", key:"Re", mode:"Mayor"},
-            {id:51, title:"Jacob luchó con el angel por una bendición", key:"Re", mode:"Mayor"},
-            {id:52, title:"Los salvados cantan y se alegran ya", key:"Re", mode:"Mayor"},
-            {id:53, title:"Nos vamos a gozar, nos vamos", key:"Re", mode:"Mayor"},
-            {id:54, title:"Salvo soy de seguro aleluya", key:"Re", mode:"Mayor"},
-            {id:55, title:"Venceré por qué Él está conmigo", key:"Re", mode:"Mayor"},
-            {id:56, title:"Yo tengo al Cristo vivo y su nombre es Jesús", key:"Re", mode:"Mayor"},
-            {id:57, title:"Cristo me dijo que venía otra vez", key:"Mi", mode:"Mayor"},
-            {id:58, title:"Soy feliz Cristo me salvó", key:"Mi", mode:"Mayor"},
-            {id:59, title:"Alabad a Jehová, naciones todas pueblos todos", key:"Mi", mode:"Mayor"},
-            {id:60, title:"Alabaré, alabaré", key:"Mi", mode:"Mayor"},
-            {id:61, title:"Mirad bendecid a Jehová", key:"Mi", mode:"Mayor"},
-            {id:62, title:"Testifiquemos que solo en Cristo", key:"Mi", mode:"Mayor"},
-            {id:63, title:"Yo siento gozo en mi alma", key:"Mi", mode:"Mayor"},
-            {id:64, title:"Cuando pienso en lo lindo que es", key:"Mi", mode:"Mayor"},
-            {id:65, title:"Honra y Gloria", key:"Mi", mode:"Mayor"},
-            {id:66, title:"Pueblos todos batid las manos", key:"Mi", mode:"Mayor"},
-            {id:67, title:"Dale un toque de tu Gloria", key:"Mi", mode:"Mayor"},
-            {id:68, title:"Desciende aquí, desciende aquí", key:"Mi", mode:"Mayor"},
-            {id:69, title:"Digno de Gloria y de alabanza", key:"Mi", mode:"Mayor"},
-            {id:70, title:"Digno eres Señor de recibir la Gloria", key:"Mi", mode:"Mayor"},
-            {id:71, title:"Él es el Gran Yo Soy", key:"Mi", mode:"Mayor"},
-            {id:72, title:"Es Jesucristo Jehová la Roca", key:"Mi", mode:"Mayor"},
-            {id:73, title:"Estamos juntos otra vez", key:"Mi", mode:"Mayor"},
-            {id:74, title:"Hay una patria que Cristo nos tiene", key:"Mi", mode:"Mayor"},
-            {id:75, title:"Es Jesucristo Jehová la roca", key:"Fa", mode:"Mayor"},
-            {id:76, title:"Ven, ven espíritu divino.", key:"Fa", mode:"Mayor"},
-            {id:77, title:"Aquel que caminó sobre las aguas", key:"Fa", mode:"Mayor"},
-            {id:78, title:"Cristo la roca", key:"Fa", mode:"Mayor"},
-            {id:79, title:"El es gran Yo soy el alfa y la omega", key:"Fa", mode:"Mayor"},
-            {id:80, title:"Cristo rompe las cadenas", key:"Fa", mode:"Mayor"},
-            {id:81, title:"Cuando pienso en lo lindo que es", key:"Fa", mode:"Mayor"},
-            {id:82, title:"Yo siento en mí el Cristo", key:"Fa", mode:"Mayor"},
-            {id:83, title:"Yo siento paz y gozo en mi corazón", key:"Fa", mode:"Mayor"},
-            {id:84, title:"Oh, si quiero verle", key:"Fa", mode:"Mayor"},
-            {id:85, title:"Hay Poder en Jesús", key:"Fa", mode:"Mayor"},
-            {id:86, title:"Ven, ven, espíritu divino", key:"Fa", mode:"Mayor"},
-            {id:87, title:"A veces triste pero canto", key:"Fa", mode:"Mayor"},
-            {id:88, title:"Hay un motivo que es de grande gozo", key:"Fa", mode:"Mayor"},
-            {id:89, title:"Jehová está en su templo", key:"Fa", mode:"Mayor"},
-            {id:90, title:"Yo siento paz y gozo", key:"Fa", mode:"Mayor"},
-            {id:91, title:"Ven ven espíritu divino", key:"Fa", mode:"Mayor"},
-            {id:92, title:"Alguien está aquí", key:"Sol", mode:"Mayor"},
-            {id:93, title:"Oh qué alegría llegó el pentecostal", key:"Sol", mode:"Mayor"},
-            {id:94, title:"Con qué me presentaré ante Jehová", key:"Sol", mode:"Mayor"},
-            {id:95, title:"Ebenezer, hasta aquí nos ayudó Jehová", key:"Sol", mode:"Mayor"},
-            {id:96, title:"Edifiqué mi casa", key:"Sol", mode:"Mayor"},
-            {id:97, title:"Los ídolos no tienen poder", key:"Sol", mode:"Mayor"},
-            {id:98, title:"La fuente de arriba", key:"Sol", mode:"Mayor"},
-            {id:99, title:"Yo soy testigo del poder de Dios", key:"Sol", mode:"Mayor"},
-            {id:100, title:"Jehová está conmigo cuál poderoso gigante", key:"Sol", mode:"Mayor"},
-            {id:101, title:"Ardiendo en fuego mi alma está", key:"La", mode:"Mayor"},
-            {id:102, title:"Damos gracias al Señor", key:"La", mode:"Mayor"},
-            {id:103, title:"El espiritu de Dios se mueve", key:"La", mode:"Mayor"},
-            {id:104, title:"En el hogar, en el hogar", key:"La", mode:"Mayor"},
-            {id:105, title:"En ese nombre hay poder", key:"La", mode:"Mayor"},
-            {id:106, title:"Ya viene cristo señales hay", key:"La", mode:"Mayor"},
-            {id:107, title:"Cuando andaba ausente", key:"La", mode:"Mayor"},
-            {id:108, title:"Es un canto de libertad", key:"La", mode:"Mayor"},
-            {id:109, title:"Yo no sé a lo que tú has venido", key:"La", mode:"Mayor"},
-            {id:110, title:"Esta Iglesia le canta y adora", key:"La", mode:"Mayor"},
-            {id:111, title:"Ardiendo en fuego mi alma está", key:"La", mode:"Mayor"},
-            {id:112, title:"Yo tengo un Dios muy muy grande", key:"La", mode:"Mayor"},
-            {id:113, title:"Yo quiero sentir el espíritu de Dios", key:"La", mode:"Mayor"},
-            {id:114, title:"Dios está aquí que precioso es", key:"La", mode:"Mayor"},
-            {id:115, title:"Clamando estoy a ti Señor.", key:"La", mode:"Mayor"},
-            {id:116, title:"para ti oh Señor.", key:"La", mode:"Mayor"},
-            {id:117, title:"Yo he creído en un poder que no se toca.", key:"La", mode:"Mayor"},
-            {id:118, title:"Esta alabanza es para alabar a Dios.", key:"La", mode:"Mayor"},
-            {id:119, title:"Música del Cielo", key:"La", mode:"Mayor"},
-            {id:120, title:"Te exaltaré mi Dios", key:"Si", mode:"Menor"},
-            {id:121, title:"Te amo oh Jehová, fortaleza mía", key:"Si", mode:"Menor"},
-            {id:122, title:"Aunque otros canten para otros dioses", key:"Si", mode:"Menor"},
-            {id:123, title:"Grande es el Señor", key:"Si", mode:"Menor"},
-            {id:124, title:"Cántico Nuevo", key:"Si", mode:"Menor"},
-            {id:125, title:"Este avivamiento quien lo apagará", key:"Si", mode:"Menor"},
-            {id:126, title:"Grandes y maravillosas son tus obras", key:"Si", mode:"Menor"},
-            {id:127, title:"Aunque otros canten para otros dioses", key:"Si", mode:"Menor"},
-            {id:128, title:"Vamos escalando peldaños", key:"Si", mode:"Menor"},
-            {id:129, title:"Venid todos", key:"Si", mode:"Menor"},
-            {id:130, title:"Majestuso victorioso", key:"Si", mode:"Menor"},
-            {id:131, title:"Cristo es la peña de Horeb", key:"Si", mode:"Menor"},
-            {id:132, title:"La presencia de Dios está aquí", key:"Si", mode:"Menor"},
-            {id:133, title:"Grandes y maravillosas son tus obras", key:"Si", mode:"Menor"},
-            {id:134, title:"La sola presencia de Cristo Jesús", key:"Si", mode:"Menor"},
-            {id:135, title:"La presencia de Dios está aquí yo la siento en mí", key:"Si", mode:"Menor"},
-            {id:136, title:"Cuando los profetas clamaron a Baal", key:"Do", mode:"Menor"},
-            {id:137, title:"Te espero Señor, te espero", key:"Do", mode:"Menor"},
-            {id:138, title:"Santo, santo, santo", key:"Do", mode:"Menor"},
-            {id:139, title:"Eres Señor, vencedor el invensible.", key:"Do", mode:"Menor"},
-            {id:140, title:"Aquí se siente la presencia de Dios", key:"Do", mode:"Menor"},
-            {id:141, title:"Santo, santo tú eres.", key:"Do", mode:"Menor"},
-            {id:142, title:"Cántico nuevo", key:"Do", mode:"Menor"},
-            {id:143, title:"Yo celebraré y cantaré a él", key:"Do", mode:"Menor"},
-            {id:144, title:"Cuando el pueblo alaba a Dios", key:"Do", mode:"Menor"},
-            {id:145, title:"Somos más que vencedores", key:"Do", mode:"Menor"},
-            {id:146, title:"Hay victoria", key:"Do", mode:"Menor"},
-            {id:147, title:"Gózate delante del Señor", key:"Do", mode:"Menor"},
-            {id:148, title:"La presencia de Dios está aquí", key:"Do", mode:"Menor"},
-            {id:149, title:"En el altar de Dios estarás tu velando.", key:"Do", mode:"Menor"},
-            {id:150, title:"Aquí se siente la presencia de Dios", key:"Do", mode:"Menor"},
-            {id:151, title:"Este avivamiento quien lo apagará", key:"Do", mode:"Menor"},
-            {id:152, title:"Cuando el pueblo del Señor alaba a Dios", key:"Re", mode:"Menor"},
-            {id:153, title:"Un paso más, un paso más de fe", key:"Re", mode:"Menor"},
-            {id:154, title:"Pandero y Danza", key:"Re", mode:"Menor"},
-            {id:155, title:"Te alabaré, te alabaré con todo mi corazón", key:"Re", mode:"Menor"},
-            {id:156, title:"Aquí está el poderoso (Adoremos al Rey)", key:"Re", mode:"Menor"},
-            {id:157, title:"Vamos a romper las cadenas", key:"Re", mode:"Menor"},
-            {id:158, title:"Grande y fuerte", key:"Re", mode:"Menor"},
-            {id:159, title:"Cuando el Señor hiciere volver la cautividad", key:"Re", mode:"Menor"},
-            {id:160, title:"Fuego purificador", key:"Re", mode:"Menor"},
-            {id:161, title:"La fortaleza de mi vida", key:"Re", mode:"Menor"},
-            {id:162, title:"El Señor está en este lugar", key:"Re", mode:"Menor"},
-            {id:163, title:"El león de judá", key:"Re", mode:"Menor"},
-            {id:164, title:"En el altar de Dios el fuego está encendido", key:"Re", mode:"Menor"},
-            {id:165, title:"Aquí se canta", key:"Re", mode:"Menor"},
-            {id:166, title:"Un paso más de fe", key:"Re", mode:"Menor"},
-            {id:167, title:"Cuando el pueblo alaba a Dios suceden cosas", key:"Re", mode:"Menor"},
-            {id:168, title:"Mi Dios", key:"Re", mode:"Menor"},
-            {id:169, title:"Libre soy", key:"Re", mode:"Menor"},
-            {id:170, title:"Delante de tu presencia", key:"Re", mode:"Menor"},
-            {id:171, title:"Grande es el Señor el Rey del universo", key:"Re", mode:"Menor"},
-            {id:172, title:"Hay una llama que arde en mí", key:"Re", mode:"Menor"},
-            {id:173, title:"Aclamad a Dios con alegría toda la tierra", key:"Fa", mode:"Menor"},
-            {id:174, title:"Todo lo que respire", key:"Sol", mode:"Menor"},
-            {id:175, title:"Santo, Santo tú eres", key:"Sol", mode:"Menor"},
-            {id:176, title:"Jesucristo es tan grande", key:"Sol", mode:"Menor"},
-            {id:177, title:"Elias oraba", key:"Sol", mode:"Menor"},
-            {id:178, title:"El poderoso de Israel", key:"Sol", mode:"Menor"},
-            {id:179, title:"Conmigo está el más grande", key:"Sol", mode:"Menor"},
-            {id:180, title:"En los montes, en los valles", key:"Sol", mode:"Menor"},
-            {id:181, title:"Derrama de tu fuego", key:"Sol", mode:"Menor"},
-            {id:182, title:"Dios donde quiera está.", key:"La", mode:"Menor"},
-            {id:183, title:"Esta alabanza es para alabar a Dios", key:"La", mode:"Menor"},
-            {id:184, title:"Aclamad a Dios con alegría", key:"La", mode:"Menor"},
-            {id:185, title:"Todo lo que respire alaba a Jehová", key:"La", mode:"Menor"},
-            {id:186, title:"Hay muchas formas de alabar tu nombre", key:"La", mode:"Menor"},
-            {id:187, title:"Dios subió a su trono", key:"La", mode:"Menor"},
-            {id:188, title:"Me gozaré en tu presencia Jehová", key:"La", mode:"Menor"},
-            {id:189, title:"Todo lo que respire alabe a Jehová", key:"La", mode:"Menor"},
-            {id:190, title:"Si tuvieras fe como un grano de mostaza", key:"La", mode:"Menor"},
-            {id:191, title:"Oh moradora de Sion", key:"La", mode:"Menor"},
-            {id:192, title:"Hay muchas formas de alabar", key:"La", mode:"Menor"},
-            {id:193, title:"Esta alabanza es para alabar a Dios", key:"La", mode:"Menor"},
-            {id:194, title:"Salmo 67", key:"La", mode:"Menor"},
-            {id:195, title:"Dios quiera está", key:"La", mode:"Menor"},
-            {id:196, title:"Yo quiero sentir el espíritu de Dios", key:"La", mode:"Menor"},
-            {id:197, title:"El Espíritu de Dios se mueve", key:"La", mode:"Menor"},
-            {id:198, title:"Ardiendo en Fuego", key:"La", mode:"Menor"},
-            {id:199, title:"Oh moradora de sion alaba a Jehová.", key:"La", mode:"Menor"},
-            {id:200, title:"El victorioso vive en mí", key:"La", mode:"Menor"},
-            {id:201, title:"Santo, santo santo es el Señor", key:"La", mode:"Menor"},
-            {id:202, title:"De tal manera me amó", key:"Si", mode:"Mayor"},
-            {id:203, title:"Al estar ante ti", key:"Si", mode:"Mayor"},
-            {id:204, title:"Usa mi vida Señor", key:"Si", mode:"Mayor"},
-            {id:205, title:"Señor capacitame", key:"Si", mode:"Mayor"},
-            {id:206, title:"He decidido seguir a Cristo", key:"Si", mode:"Mayor"},
-            {id:207, title:"Digno es el Cordero de Dios", key:"Si", mode:"Mayor"},
-            {id:208, title:"Sobrenatural", key:"Si", mode:"Mayor"},
-            {id:209, title:"Rendido", key:"Si", mode:"Mayor"},
-            {id:210, title:"Al que debo", key:"Si", mode:"Mayor"},
-            {id:211, title:"porque tú eres bueno", key:"Si", mode:"Mayor"},
-            {id:212, title:"Hay momentos en que palabras no alcanzan", key:"Si", mode:"Mayor"},
-            {id:213, title:"Oh tu fidelidad", key:"Si", mode:"Mayor"},
-            {id:214, title:"Que dulce es tu presencia", key:"La", mode:"Mayor"},
-            {id:215, title:"Entera consagración", key:"La", mode:"Mayor"},
-            {id:216, title:"Si yo llevo las nuevas.", key:"La", mode:"Mayor"},
-            {id:217, title:"Pablo y Silas", key:"La", mode:"Mayor"},
-            {id:218, title:"la mies es mucha", key:"La", mode:"Mayor"},
-            {id:219, title:"a mí)", key:"La", mode:"Mayor"},
-            {id:220, title:"Siempre Feliz", key:"La", mode:"Mayor"},
-            {id:221, title:"No hay otro Dios como tú", key:"La", mode:"Mayor"},
-            {id:222, title:"La sunamita", key:"La", mode:"Mayor"},
-            {id:223, title:"Aquí estás", key:"La", mode:"Mayor"},
-            {id:224, title:"Acude Señor Junto a mí", key:"La", mode:"Mayor"},
-            {id:225, title:"Que dulce es tu presencia oh Señor", key:"La", mode:"Mayor"},
-            {id:226, title:"porque grande eres", key:"La", mode:"Mayor"},
-            {id:227, title:"Es más fácil contar las estrellas", key:"La", mode:"Mayor"},
-            {id:228, title:"Para mí es el Rey del universo", key:"La", mode:"Mayor"},
-            {id:229, title:"Milagroso", key:"La", mode:"Mayor"},
-            {id:230, title:"Amigo Como él", key:"La", mode:"Mayor"},
-            {id:231, title:"A veces son tan duras", key:"La", mode:"Mayor"},
-            {id:232, title:"Si yo llevo las nuevas", key:"La", mode:"Mayor"},
-            {id:233, title:"Toma por favor mi mano Señor", key:"La", mode:"Mayor"},
-            {id:234, title:"El poder del cristiano", key:"La", mode:"Mayor"},
-            {id:235, title:"Haz de mí una ofrenda de adoración a tí", key:"La", mode:"Mayor"},
-            {id:236, title:"Mi Cristo, mi Rey", key:"La", mode:"Mayor"},
-            {id:237, title:"Padre del cielo te adoramos", key:"La", mode:"Mayor"},
-            {id:238, title:"Te alabo hoy", key:"La", mode:"Mayor"},
-            {id:239, title:"Vine a adorar a Dios", key:"La", mode:"Mayor"},
-            {id:240, title:"Gracias Cristo bendito", key:"La", mode:"Mayor"},
-            {id:241, title:"Yo quiero más de ti", key:"Sol", mode:"Mayor"},
-            {id:242, title:"Digno de Gloria", key:"Sol", mode:"Mayor"},
-            {id:243, title:"Si tu diestra me ha traído hasta aquí", key:"Sol", mode:"Mayor"},
-            {id:244, title:"La bondad de Dios", key:"Sol", mode:"Mayor"},
-            {id:245, title:"Apasionados", key:"Sol", mode:"Mayor"},
-            {id:246, title:"Más de ti", key:"Sol", mode:"Mayor"},
-            {id:247, title:"Cuan grande es Él", key:"Sol", mode:"Mayor"},
-            {id:248, title:"Exaltado sea Dios", key:"Sol", mode:"Mayor"},
-            {id:249, title:"Vine a adorar", key:"Sol", mode:"Mayor"},
-            {id:250, title:"Dios Imparable", key:"Sol", mode:"Mayor"},
-            {id:251, title:"Que se abra el cielo", key:"Sol", mode:"Mayor"},
-            {id:252, title:"Aquí estoy", key:"Sol", mode:"Mayor"},
-            {id:253, title:"Cerca de ti", key:"Sol", mode:"Mayor"},
-            {id:254, title:"Dulce refugio", key:"Sol", mode:"Mayor"},
-            {id:255, title:"El alfarero", key:"Sol", mode:"Mayor"},
-            {id:256, title:"Sumérgeme", key:"Sol", mode:"Mayor"},
-            {id:257, title:"Ofrenda especial", key:"Sol", mode:"Mayor"},
-            {id:258, title:"Si te tengo a ti", key:"Sol", mode:"Mayor"},
-            {id:259, title:"Creo en ti", key:"Sol", mode:"Mayor"},
-            {id:260, title:"Alaba a Dios", key:"Sol", mode:"Mayor"},
-            {id:261, title:"Hay una fuente en mí", key:"Sol", mode:"Mayor"},
-            {id:262, title:"Tuya es mi alabanza", key:"Fa", mode:"Mayor"},
-            {id:263, title:"A el alto y sublime", key:"Fa", mode:"Mayor"},
-            {id:264, title:"A dónde iré", key:"Fa", mode:"Mayor"},
-            {id:265, title:"Aprendí a vivir a soñar", key:"Fa", mode:"Mayor"},
-            {id:266, title:"Entra en la presencia del Señor", key:"Fa", mode:"Mayor"},
-            {id:267, title:"Hoy nos hemos reunido", key:"Fa", mode:"Mayor"},
-            {id:268, title:"Unidos en Adoración", key:"Fa", mode:"Mayor"},
-            {id:269, title:"vida)", key:"Fa", mode:"Mayor"},
-            {id:270, title:"Una Ofrenda especial", key:"Fa", mode:"Mayor"},
-            {id:271, title:"Cuando cantan las aves del campo", key:"Fa", mode:"Mayor"},
-            {id:272, title:"Padre Santo", key:"Fa", mode:"Mayor"},
-            {id:273, title:"Santidad hay en el Nombre de mi Señor", key:"Fa", mode:"Mayor"},
-            {id:274, title:"Cristo yo te amo", key:"Fa", mode:"Mayor"},
-            {id:275, title:"Amor que me rescató", key:"Fa", mode:"Mayor"},
-            {id:276, title:"Cúbreme", key:"Fa", mode:"Mayor"},
-            {id:277, title:"Al estar en la presencia", key:"Fa", mode:"Mayor"},
-            {id:278, title:"Hay una unción aquí", key:"Fa", mode:"Mayor"},
-            {id:279, title:"Jesús mi fiel amigo", key:"Fa", mode:"Mayor"},
-            {id:280, title:"No hay problema más grande", key:"Fa", mode:"Mayor"},
-            {id:281, title:"Quiero levantar mis manos", key:"Fa", mode:"Mayor"},
-            {id:282, title:"Amor que me rescató", key:"Mi", mode:"Mayor"},
-            {id:283, title:"Mi deseo es honrarte a tí", key:"Mi", mode:"Mayor"},
-            {id:284, title:"Puedo sentir que estás aquí", key:"Mi", mode:"Mayor"},
-            {id:285, title:"Absoluto", key:"Mi", mode:"Mayor"},
-            {id:286, title:"El himno de Victoria", key:"Mi", mode:"Mayor"},
-            {id:287, title:"Paz en la tormenta", key:"Mi", mode:"Mayor"},
-            {id:288, title:"Quiero escuchar tu dulce voz", key:"Mi", mode:"Mayor"},
-            {id:289, title:"Un adorador", key:"Mi", mode:"Mayor"},
-            {id:290, title:"Eres", key:"Mi", mode:"Mayor"},
-            {id:291, title:"Como el ciervo", key:"Mi", mode:"Mayor"},
-            {id:292, title:"Gracias Señor por el día tan lindo", key:"Mi", mode:"Mayor"},
-            {id:293, title:"Perfume a tus pies", key:"Mi", mode:"Mayor"},
-            {id:294, title:"Esperar en ti", key:"Re", mode:"Mayor"},
-            {id:295, title:"Que sería de mí", key:"Re", mode:"Mayor"},
-            {id:296, title:"Yo sé que estás aquí, siento tu caminar", key:"Re", mode:"Mayor"},
-            {id:297, title:"Si tu presencia conmigo no va", key:"Re", mode:"Mayor"},
-            {id:298, title:"Mi anhelo es buscar de día y noche", key:"Re", mode:"Mayor"},
-            {id:299, title:"El Espíritu de Dios está en este lugar", key:"Re", mode:"Mayor"},
-            {id:300, title:"Ven, Espíritu Ven", key:"Re", mode:"Mayor"},
-            {id:301, title:"Algo está cayendo aquí", key:"Re", mode:"Mayor"},
-            {id:302, title:"Hay una unción aquí", key:"Re", mode:"Mayor"},
-            {id:303, title:"Hacemos hoy", key:"Re", mode:"Mayor"},
-            {id:304, title:"Vasija quebrantada", key:"Re", mode:"Mayor"},
-            {id:305, title:"Por un momento en tu presencia", key:"Re", mode:"Mayor"},
-            {id:306, title:"El espíritu de Dios está en este lugar", key:"Re", mode:"Mayor"},
-            {id:307, title:"Al que está sentado", key:"Re", mode:"Mayor"},
-            {id:308, title:"Vine a adorarte", key:"Re", mode:"Mayor"},
-            {id:309, title:"Gracia sublime es", key:"Re", mode:"Mayor"},
-            {id:310, title:"De mi pecado me rescataste", key:"Re", mode:"Mayor"},
-            {id:311, title:"Dios está aquí", key:"Re", mode:"Mayor"},
-            {id:312, title:"Mi pensamiento", key:"Re", mode:"Mayor"},
-            {id:313, title:"Tuya es mi alabanza", key:"Re", mode:"Mayor"},
-            {id:314, title:"Con mis manos levantadas", key:"Re", mode:"Mayor"},
-            {id:315, title:"Te pido la paz", key:"Do", mode:"Mayor"},
-            {id:316, title:"En tus manos Señor", key:"Do", mode:"Mayor"},
-            {id:317, title:"Enciende una luz", key:"Do", mode:"Mayor"},
-            {id:318, title:"Hemos venido a este lugar", key:"Do", mode:"Mayor"},
-            {id:319, title:"Alguien necesita aquí de ti Jesús", key:"Do", mode:"Mayor"},
-            {id:320, title:"De Gloria en Gloria", key:"Do", mode:"Mayor"},
-            {id:321, title:"Hay momentos tan especiales", key:"Do", mode:"Mayor"},
-            {id:322, title:"Como gota de agua", key:"Do", mode:"Mayor"},
-            {id:323, title:"Más que nunca Señor", key:"Do", mode:"Mayor"},
-            {id:324, title:"Que lindo es mi Cristo", key:"Do", mode:"Mayor"},
-            {id:325, title:"Fue clavado en la cruz por mí", key:"Do", mode:"Mayor"},
-            {id:326, title:"Yo quiero más y más de Cristo", key:"Do", mode:"Mayor"},
-            {id:327, title:"Alguien Necesita aquí de ti", key:"Do", mode:"Mayor"},
-            {id:328, title:"Yo sé que Cristo siempre me ayudará", key:"Do", mode:"Mayor"},
-            {id:329, title:"Venimos ante ti Señor", key:"Do", mode:"Mayor"},
-            {id:330, title:"Hay momentos en que palabras no alcanzan", key:"Do", mode:"Mayor"},
-            {id:331, title:"Heme aquí", key:"Do", mode:"Mayor"},
-            {id:332, title:"La Gloria es para ti", key:"Do", mode:"Mayor"},
-            {id:333, title:"Levanto mis manos", key:"Do", mode:"Mayor"},
-            {id:334, title:"Porque tú eres bueno", key:"Do", mode:"Mayor"},
-            {id:335, title:"Puedo confiar en el Señor", key:"Do", mode:"Mayor"},
-            {id:336, title:"Señor yo quiero ser como tú", key:"Do", mode:"Mayor"},
-            {id:337, title:"Soberano Dios", key:"Do", mode:"Mayor"},
-            {id:338, title:"Él es mi paz", key:"Do", mode:"Mayor"},
-            {id:339, title:"Tal como soy", key:"Do", mode:"Mayor"},
-            {id:340, title:"Aunque mis ojos no te puedan ver", key:"Do", mode:"Mayor"},
-            {id:341, title:"Tu fidelidad", key:"Do", mode:"Mayor"},
-            {id:342, title:"Unidos, unidos", key:"Do", mode:"Mayor"},
-            {id:343, title:"Como Zaqueo", key:"Do", mode:"Mayor"},
-            {id:344, title:"Al que debo yo buscar", key:"Do", mode:"Mayor"},
-            {id:345, title:"Dicen que no existes", key:"Do", mode:"Mayor"},
-            {id:346, title:"Santo santo santo mi corazón te alabo", key:"Do", mode:"Mayor"},
-            {id:347, title:"Unos brazos humildes", key:"Do", mode:"Menor"},
-            {id:348, title:"Cristo es la peña de Horeb", key:"Do", mode:"Menor"},
-            {id:349, title:"Venid a mí dice el Señor", key:"Do", mode:"Menor"},
-            {id:350, title:"Llévame a tus atrios", key:"Do", mode:"Menor"},
-            {id:351, title:"Seguirte solo a ti Señor", key:"Do", mode:"Menor"},
-            {id:352, title:"Todo es de mi Cristo", key:"Re", mode:"Menor"},
-            {id:353, title:"Santo es el que vive", key:"Re", mode:"Menor"},
-            {id:354, title:"No sé por qué Señor tú me tocaste", key:"Re", mode:"Menor"},
-            {id:355, title:"Gracias (me has tomado en tus brazos)", key:"Re", mode:"Menor"},
-            {id:356, title:"El borde de su manto", key:"Re", mode:"Menor"},
-            {id:357, title:"Con Cristo me basta", key:"Sol", mode:"Menor"},
-            {id:358, title:"Ven Espíritu Santo", key:"Sol", mode:"Menor"},
-            {id:359, title:"Yo navegaré", key:"Sol", mode:"Menor"},
-            {id:360, title:"Impactante", key:"Sol", mode:"Menor"},
-            {id:361, title:"Creo en ti (Quiero levantar a ti mis manos)", key:"Sol", mode:"Menor"},
-            {id:362, title:"Amor inmensurable", key:"Sol", mode:"Menor"},
-            {id:363, title:"Merecedor de alabanzas", key:"La", mode:"Menor"},
-            {id:364, title:"Agradecimiento (Al meditar Dios mío)", key:"La", mode:"Menor"}
-        ];
+   <!-- MODAL -->
+<div id="step-2" class="modal hidden">
+  <div class="modal-content">
+    <h3 class="step-subtitle">Lista del tono seleccionado</h3>
 
-        let customSongs = JSON.parse(localStorage.getItem('vault_premium_songs')) || [];
-        const tones = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+    <ul id="perfume-list" class="dynamic-list"></ul>
 
-        function init() {
-            renderMenus();
-        }
+    <button class="back-btn">Cerrar</button>
+  </div>
+</div>
 
-        function renderMenus() {
-            const m = document.getElementById('navMayores');
-            const n = document.getElementById('navMenores');
-            
-            m.innerHTML = tones.map(t => 
-                `<button onclick="showByTone('${t}', 'Mayor')" class="btn-major py-3 px-6 rounded-2xl text-xs font-black text-black transition-all transform active:scale-90">${t}</button>`
-            ).join('');
-            
-            n.innerHTML = tones.map(t => 
-                `<button onclick="showByTone('${t}', 'Menor')" class="btn-minor py-3 px-6 rounded-2xl text-xs font-black text-white transition-all transform active:scale-90">${t}m</button>`
-            ).join('');
-        }
 
-        function showByTone(tone, mode, highlightTitle = "") {
-            const all = [...baseRepertoire, ...customSongs];
-            const filtered = all.filter(s => s.key === tone && s.mode === mode);
-            const display = document.getElementById('songDisplay');
-            
-            display.innerHTML = `
-                <div class="flex justify-between items-end mb-8 animate__animated animate__fadeIn">
-                    <div>
-                        <span class="text-[10px] font-black text-cyan-500 uppercase tracking-[0.3em] block mb-1">Listado de</span>
-                        <h2 class="text-4xl font-black text-white tracking-tighter">${tone} <span class="opacity-30 italic font-light">${mode}</span></h2>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-3xl font-black text-slate-800">${filtered.length}</span>
-                        <span class="text-[10px] block font-bold text-slate-600 uppercase">Temas</span>
-                    </div>
-                </div>
-                <div class="grid gap-4">
-                    ${filtered.map((s, index) => `
-                        <div class="glass-card p-6 rounded-[1.5rem] flex items-center animate__animated animate__fadeInUp" style="animation-delay: ${index * 0.05}s">
-                            <div class="w-12 h-12 rounded-2xl bg-slate-950 flex items-center justify-center mr-6 border border-white/5">
-                                <span class="text-xs font-black ${mode === 'Mayor' ? 'text-cyan-500' : 'text-purple-500'} italic">${s.id || 'N'}</span>
-                            </div>
-                            <div class="flex-1">
-                                <h4 class="font-bold text-lg text-slate-100 ${s.title.toLowerCase() === highlightTitle.toLowerCase() ? 'text-cyan-400' : ''}">${s.title}</h4>
-                                <p class="text-[10px] text-slate-600 font-bold uppercase tracking-widest mt-1">${tone} ${mode}</p>
-                            </div>
-                            <div class="opacity-10">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>`;
-            
-            if(highlightTitle) {
-                setTimeout(() => {
-                    const cards = document.querySelectorAll('.glass-card');
-                    cards.forEach(card => {
-                        if(card.innerText.toLowerCase().includes(highlightTitle.toLowerCase())) {
-                            card.classList.add('highlight-song');
-                            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                    });
-                }, 100);
-            }
-        }
+  </div>
+</main>
+<footer class="app-footer">
+  <p>
+    <span class="footer-icon">𝄞</span>
+    Diseño <strong>Jhon Dainer Ariasoftware </strong> · 2026
+  </p>
+</footer>
 
-        function smartSearch() {
-            const term = document.getElementById('searchInput').value.toLowerCase();
-            if(!term) return;
-            const all = [...baseRepertoire, ...customSongs];
-            const found = all.find(s => s.title.toLowerCase().includes(term) || s.id.toString() === term);
-            if(found) showByTone(found.key, found.mode, found.title);
-        }
-
-        function saveSong() {
-            const title = document.getElementById('newTitle').value;
-            const key = document.getElementById('newKey').value;
-            const mode = document.getElementById('newMode').value;
-            if(!title) return;
-            const newSong = { id: 'NEW', title, key, mode };
-            customSongs.push(newSong);
-            localStorage.setItem('vault_premium_songs', JSON.stringify(customSongs));
-            document.getElementById('modal').classList.add('hidden');
-            showByTone(key, mode, title);
-        }
-
-        init();
-    </script>
+<audio id="audio-tono" preload="auto"></audio>
+<script src="exaltamos.js"></script>
 </body>
 </html>
