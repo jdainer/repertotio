@@ -1,4 +1,4 @@
-const CACHE_NAME = 'repertorio-v2.0';
+const CACHE_NAME = 'repertorio-v2.01';
 const assets = [
   './',
   './index.html',
@@ -24,3 +24,4 @@ self.addEventListener('fetch', event => {
   );
 
 });
+
