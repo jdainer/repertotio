@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  color: #fff;
+  padding: 16px;
+  outline: 1.5px solid #c9a24d;
+  outline-offset: -8px;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  color: #e6c878;
+  letter-spacing: 2px;
+}
+
+.header p {
+  opacity: 0.8;
+}
+
+/* SEARCH */
+.search-container input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.panel-title {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  text-align: center;
+}
+
+/* GRID */
+.step {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.step-subtitle {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  opacity: 0.85;
+}
+
+/* CARDS */
+.brand-item {
+  background: rgba(49, 131, 255, 0.822);
+  border-radius: 18px;
+  padding:06x 06x;
+  text-align: center;
+  cursor: pointer;
+  transition: all .3s ease;
+  backdrop-filter: blur(6px);
+}
+
+.brand-item:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: linear-gradient(135deg, #c9a24d, #e6c878);
+  color: #000;
+}
+
+.music-note {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 8px;
+  color: #e6c878;
+}
+
+.music-note.menor {
+  color: #8fb3ff;
+}
+
+/* FOOTER */
+.app-footer {
+  margin-top: 40px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.footer-icon {
+  color: #e6c878;
+  margin-right: 6px;
+}
+/* ===================== */
+/* 🎯 TONO SELECCIONADO */
+/* ===================== */
+
+.brand-item.active {
+  background: linear-gradient(135deg, #c9a24d, #f5e7b2);
+  color: #000;
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(201,162,77,0.45);
+}
+
+/* Animación suave */
+.brand-item {
+  transition: transform 0.25s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Icono animado */
+.brand-item.active .music-note {
+  transform: rotate(-8deg) scale(1.25);
+  transition: transform 0.3s ease;
+}
+.song-list {
+  list-style: none;
+  margin-top: 16px;
+  padding: 0;
+}
+
+.song-list li {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  backdrop-filter: blur(4px);
+}
+/* ===================== */
+/* 🪟 MODAL DE CANCIONES */
+/* ===================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 92%;
+  max-width: 420px;
+  max-height: 80vh;
+  background: linear-gradient(180deg, #111, #000);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  animation: modalIn .35s ease;
+  overflow-y: auto;
+}
+
+/* Animación entrada */
+@keyframes modalIn {
+  from {
+    transform: translateY(40px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Lista */
+.dynamic-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.dynamic-list li {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: .95rem;
+}
+
+/* Botón cerrar */
+.modal .back-btn {
+  margin-top: 14px;
+  background: #c9a24d;
+  color: #000;
+}
+.brand-item {
+    cursor: pointer; /* Cambia el mouse a una mano */
+    transition: all 0.2s ease;
+}
+
+.brand-item:hover {
+    background-color: #f0f0f0; /* Un color suave al pasar el mouse */
+    border: 1px solid #4f46e5;
+}
